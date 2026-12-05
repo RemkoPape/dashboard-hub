@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:37:38.639635Z",
+  "generated_at": "2026-12-05T20:23:56.568446Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
@@ -24,7 +24,7 @@
     {
       "id": "nasa-eonet-storms",
       "status": "live",
-      "event_count": 14
+      "event_count": 16
     },
     {
       "id": "nasa-eonet-volcanoes",
@@ -43,7 +43,7 @@
     },
     {
       "id": "gdelt-conflict-docs",
-      "status": "error: HTTP Error 429: Too Many Requests",
+      "status": "error: Expecting value: line 1 column 1 (char 0)",
       "event_count": 0
     },
     {
