@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T05:48:33.804864Z",
+  "generated_at": "2026-12-12T22:01:02.315046Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
@@ -49,7 +49,7 @@
     {
       "id": "nasa-epic",
       "status": "live",
-      "event_count": 5
+      "event_count": 10
     },
     {
       "id": "airnow-api",
