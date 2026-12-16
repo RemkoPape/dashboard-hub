@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:00:34.582678Z",
+  "generated_at": "2026-12-16T05:53:59.592542Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
@@ -43,7 +43,7 @@
     },
     {
       "id": "gdelt-conflict-docs",
-      "status": "error: Expecting value: line 1 column 1 (char 0)",
+      "status": "error: HTTP Error 429: Too Many Requests",
       "event_count": 0
     },
     {
