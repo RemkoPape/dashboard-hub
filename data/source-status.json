@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:30:43.635085Z",
+  "generated_at": "2026-12-21T05:27:55.483948Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
@@ -14,7 +14,7 @@
     {
       "id": "nasa-eonet-wildfires",
       "status": "live",
-      "event_count": 20
+      "event_count": 19
     },
     {
       "id": "nasa-eonet-floods",
