@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T13:54:08.340123Z",
+  "generated_at": "2026-12-22T22:59:47.192393Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
@@ -24,7 +24,7 @@
     {
       "id": "nasa-eonet-storms",
       "status": "live",
-      "event_count": 0
+      "event_count": 1
     },
     {
       "id": "nasa-eonet-volcanoes",
