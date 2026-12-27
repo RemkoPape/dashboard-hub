@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T05:36:34.665011Z",
+  "generated_at": "2026-12-27T13:05:37.405092Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
@@ -13,27 +13,27 @@
     },
     {
       "id": "nasa-eonet-wildfires",
-      "status": "live",
-      "event_count": 18
+      "status": "error: HTTP Error 500: Internal Server Error",
+      "event_count": 0
     },
     {
       "id": "nasa-eonet-floods",
-      "status": "live",
+      "status": "error: HTTP Error 500: Internal Server Error",
       "event_count": 0
     },
     {
       "id": "nasa-eonet-storms",
-      "status": "live",
-      "event_count": 13
+      "status": "error: HTTP Error 500: Internal Server Error",
+      "event_count": 0
     },
     {
       "id": "nasa-eonet-volcanoes",
-      "status": "live",
-      "event_count": 9
+      "status": "error: HTTP Error 500: Internal Server Error",
+      "event_count": 0
     },
     {
       "id": "nasa-eonet-landslides",
-      "status": "live",
+      "status": "error: HTTP Error 500: Internal Server Error",
       "event_count": 0
     },
     {
