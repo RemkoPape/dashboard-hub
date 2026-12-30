@@ -5,110 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OSM Location Search</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" />
   <link rel="stylesheet" href="../assets/dashboard.css" />
-  <style>
-    #osmMap {
-      min-height: 520px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .search-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    .result-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .result-card {
-      display: grid;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .result-card.selected {
-      border-color: rgba(121, 211, 255, 0.36);
-      background: rgba(121, 211, 255, 0.08);
-    }
-
-    .toolbar {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .category-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .category-grid label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .subtle-note {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 1180px) {
-      .search-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="../"><div class="logo"></div><div><strong>Dashboard Hub</strong><span>OSM location search</span></div></a>
-      <nav class="page-actions">
-        <a class="chip-link" href="../events/?type=natural_hazard">Event Explorer</a>
-        <a class="chip-link" href="../documents/">Documents</a>
-      </nav>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Remko H. Pape, home">
+      <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3C25 2 32 9 31 18S23 32 15 31 2 24 3 15 9 4 17 3Z"/><path d="M18 9c5 0 8 4 7 9s-5 8-10 7-7-5-6-9 4-7 9-7Z"/><path d="M18 15c2 0 3 2 2 4s-3 2-4 1-1-5 2-5Z"/></svg>
+      <span>Remko H. Pape</span>
+    </a>
+    <nav class="top-links" aria-label="Main">
+      <a href="../#about">About</a>
+      <a href="../#monitors">Monitors</a>
+      <a href="../#tools">Tools</a>
+      <a href="../news/">News</a>
+      <a href="../documents/">Documents</a>
+    </nav>
+  </header>
+  <img class="banner" src="../assets/images/contours.webp" alt="" />
 
+  <div class="shell">
     <main>
       <section class="hero">
-        <div class="hero-card panel">
-          <div class="eyebrow">OpenStreetMap search</div>
-          <h1>Search places, coordinates, and nearby points of interest.</h1>
-          <p style="margin-top:14px; max-width: 860px;">Use Nominatim for place lookup and Overpass for nearby POIs. Results stay browser-side, with debounced requests and a small local cache to keep the public services respectful.</p>
+        <div class="hero-card">
+          <h1>OSM search</h1>
+          <p>Use Nominatim for place lookup and Overpass for nearby POIs. Results stay browser-side, with debounced requests and a small local cache to keep the public services respectful.</p>
           <div class="hero-actions">
             <a class="button primary" href="#osmSearchPanel">Start search</a>
             <a class="button" href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a>
           </div>
         </div>
 
-        <aside class="panel grid" style="gap:10px; align-content:start;">
-          <article class="summary-card panel"><strong id="searchCount">0</strong><span>results</span></article>
-          <article class="summary-card panel"><strong id="activeResultLabel">None</strong><span>selected place</span></article>
+        <aside class="grid" style="gap:0; align-content:start;">
+          <article class="summary-card"><strong id="searchCount">0</strong><span>results</span></article>
+          <article class="summary-card"><strong id="activeResultLabel">None</strong><span>selected place</span></article>
           <p class="subtle-note" id="searchStatus">Enter a place name or coordinates to begin.</p>
         </aside>
       </section>
 
-      <section class="panel toolbar" id="osmSearchPanel">
-        <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+      <section class="toolbar" id="osmSearchPanel">
+        <div class="field-grid">
           <div class="field">
             <label for="placeInput">Place name</label>
             <input id="placeInput" type="search" placeholder="e.g. Mont Blanc, Reykjavík, Tokyo station" />
@@ -123,7 +61,7 @@
           </div>
         </div>
 
-        <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+        <div class="field-grid">
           <div class="field">
             <label for="radiusSelect">Search radius</label>
             <select id="radiusSelect">

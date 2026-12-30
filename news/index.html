@@ -4,475 +4,58 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RSS Notes Feed</title>
-  <style>
-    :root {
-      --bg: #09141b;
-      --panel: rgba(255, 249, 241, 0.08);
-      --panel-strong: rgba(255, 249, 241, 0.12);
-      --border: rgba(255, 249, 241, 0.16);
-      --text: #f7f2ea;
-      --muted: #d8cbbe;
-      --accent: #f0a45c;
-      --accent-soft: rgba(240, 164, 92, 0.18);
-      --shadow: rgba(0, 0, 0, 0.34);
-      --success: #8bc28a;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(240, 164, 92, 0.2), transparent 28%),
-        radial-gradient(circle at 86% 16%, rgba(86, 137, 166, 0.22), transparent 24%),
-        linear-gradient(180deg, #10202a 0%, var(--bg) 100%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 249, 241, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 249, 241, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: linear-gradient(to bottom, black, transparent 92%);
-    }
-
-    a { color: inherit; }
-
-    .page {
-      width: min(1120px, calc(100vw - 24px));
-      margin: 0 auto;
-      padding: 24px 0 40px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .topbar,
-    .panel,
-    .item,
-    .feed-source {
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: linear-gradient(180deg, var(--panel-strong), var(--panel));
-      box-shadow: 0 18px 42px var(--shadow);
-      backdrop-filter: blur(14px);
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      text-decoration: none;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.94), transparent 12%),
-        linear-gradient(135deg, #f0a45c, #5689a6 62%, #1a3e51);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-      flex: none;
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 17px;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-text span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 2px;
-    }
-
-    .top-links,
-    .hero-actions,
-    .item-actions,
-    .filter-bar,
-    .stat-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip-link,
-    .button,
-    .filter-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 249, 241, 0.05);
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .chip-link:hover,
-    .button:hover,
-    .filter-chip:hover,
-    .filter-chip.active {
-      color: var(--text);
-      background: rgba(255, 249, 241, 0.1);
-    }
-
-    .button.primary {
-      background: var(--accent);
-      border-color: rgba(240, 164, 92, 0.72);
-      color: #23170b;
-      font-weight: 700;
-    }
-
-    .hero {
-      padding: 28px;
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      bottom: -80px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(240, 164, 92, 0.28), transparent 68%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(240, 164, 92, 0.3);
-      color: #f6d3ab;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
-    }
-
-    h1, h2, h3, p {
-      margin: 0;
-    }
-
-    h1 {
-      max-width: 780px;
-      font-size: clamp(36px, 5vw, 58px);
-      line-height: 0.96;
-      letter-spacing: -1.8px;
-    }
-
-    .hero p {
-      max-width: 780px;
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      margin-top: 22px;
-    }
-
-    .dashboard {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .panel {
-      padding: 20px;
-    }
-
-    .panel h2 {
-      font-size: 24px;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-
-    .panel p,
-    .panel li {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    .stat-list {
-      margin-top: 12px;
-    }
-
-    .stat {
-      padding: 10px 12px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 249, 241, 0.12);
-      background: rgba(255, 249, 241, 0.04);
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--text);
-      font-size: 18px;
-      margin-bottom: 2px;
-    }
-
-    .stat span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .feed-layout {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .items-panel,
-    .sources-panel {
-      min-height: 300px;
-    }
-
-    .feed-sections {
-      display: grid;
-      gap: 18px;
-      margin-top: 16px;
-    }
-
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: baseline;
-      margin-bottom: 12px;
-    }
-
-    .section-title h3 {
-      font-size: 21px;
-      letter-spacing: -0.4px;
-    }
-
-    .section-title span {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .item-list,
-    .source-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .item,
-    .feed-source {
-      padding: 16px;
-    }
-
-    .item-meta,
-    .source-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      min-height: 26px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 249, 241, 0.14);
-      background: rgba(255, 249, 241, 0.05);
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .item h4,
-    .feed-source h4 {
-      font-size: 20px;
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
-    }
-
-    .item p,
-    .feed-source p {
-      margin-bottom: 12px;
-    }
-
-    .item-actions a,
-    .source-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      padding-bottom: 1px;
-      border-bottom: 1px solid rgba(255, 249, 241, 0.18);
-    }
-
-    .item-actions a:hover,
-    .source-links a:hover {
-      border-color: rgba(255, 249, 241, 0.42);
-    }
-
-    .source-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .empty {
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px dashed rgba(255, 249, 241, 0.18);
-      color: var(--muted);
-      background: rgba(255, 249, 241, 0.03);
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .footer-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 16px;
-      opacity: 0.9;
-    }
-
-    @media (max-width: 980px) {
-      .dashboard,
-      .feed-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 620px) {
-      .page {
-        width: min(100vw - 16px, 1120px);
-        padding-top: 10px;
-      }
-
-      .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      h1 {
-        font-size: 34px;
-      }
-
-      .hero p {
-        font-size: 15px;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="../assets/dashboard.css" />
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="../" aria-label="Dashboard Hub home">
-        <div class="logo"></div>
-        <div class="brand-text">
-          <strong>Dashboard Hub</strong>
-          <span>Selected RSS feeds</span>
-        </div>
-      </a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Remko H. Pape, home">
+      <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3C25 2 32 9 31 18S23 32 15 31 2 24 3 15 9 4 17 3Z"/><path d="M18 9c5 0 8 4 7 9s-5 8-10 7-7-5-6-9 4-7 9-7Z"/><path d="M18 15c2 0 3 2 2 4s-3 2-4 1-1-5 2-5Z"/></svg>
+      <span>Remko H. Pape</span>
+    </a>
+    <nav class="top-links" aria-label="Main">
+      <a href="../#about">About</a>
+      <a href="../#monitors">Monitors</a>
+      <a href="../#tools">Tools</a>
+      <a href="../news/" aria-current="page">News</a>
+      <a href="../documents/">Documents</a>
+    </nav>
+  </header>
 
-      <nav class="top-links">
-        <a class="chip-link" href="../">Home</a>
-        <a class="chip-link" href="../documents/">Documents</a>
-        <a class="chip-link" href="../earthquakes/">Earthquakes</a>
-        <a class="chip-link" href="https://github.com/remkopape/dashboard-hub" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </header>
-
+  <div class="shell">
     <main>
-      <section class="panel hero">
-        <div class="eyebrow">RSS Reader</div>
-        <h1>One page for your selected videos, podcasts, science, climate, and geopolitics feeds.</h1>
+      <section class="hero">
+        <div class="hero-card">
+        <h1>News and RSS notes</h1>
         <p>
           This page fetches your selected RSS sources directly in the browser, groups them into one compact reader,
           and keeps the same source structure you can still mirror into Obsidian if you want local notes as well.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="javascript:window.location.reload()">Refresh feed</a>
-          <a class="button" href="../">Back to hub</a>
-          <a class="button" href="../documents/">Documents</a>
-          <a class="button" href="../earthquakes/">Earthquakes</a>
         </div>
-      </section>
-
-      <section class="dashboard">
-        <div class="panel">
+        </div>
+        <div>
           <h2>Feed status</h2>
           <p class="muted" id="feedStatusText">Loading local feed data...</p>
-          <div class="stat-list" id="feedStats"></div>
-          <div class="filter-bar" id="filterBar" style="margin-top: 16px;"></div>
+          <div class="stat-list" id="feedStats" style="margin-top: 16px;"></div>
         </div>
-
-        <aside class="panel">
-          <h2>Refresh flow</h2>
-          <p>
-            The page fetches your selected feeds live with browser-side fallbacks and caches the result locally for a short time
-            so the homepage preview and the full feed page stay fast.
-          </p>
-          <div class="source-links" style="margin-top: 14px;">
-            <a href="./feeds.js">feeds.js</a>
-            <a href="../README.md">README</a>
-          </div>
-        </aside>
       </section>
 
-      <section class="feed-layout">
+      <div class="filter-chips" id="filterBar"></div>
+
+      <section class="grid two-col">
         <div class="panel items-panel">
-          <h2>Latest items</h2>
+          <h2 style="margin-bottom: 24px;">Latest items</h2>
           <div class="feed-sections" id="feedSections">
             <div class="empty">No feed data loaded yet.</div>
           </div>
         </div>
 
         <aside class="panel sources-panel">
-          <h2>Tracked sources</h2>
+          <h2 style="margin-bottom: 24px;">Tracked sources</h2>
           <div class="source-list" id="sourceList">
             <div class="empty">Source details will appear after the feed file loads.</div>
           </div>

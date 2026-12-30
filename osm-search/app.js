@@ -111,9 +111,9 @@
   function addCircleMarker(lat, lon, options) {
     const marker = L.circleMarker([lat, lon], {
       radius: options.radius || 8,
-      color: options.color || "#79d3ff",
+      color: options.color || "#1d4a4a",
       weight: 2,
-      fillColor: options.fillColor || "#79d3ff",
+      fillColor: options.fillColor || "#1d4a4a",
       fillOpacity: options.fillOpacity || 0.32
     }).addTo(state.map);
 
@@ -178,8 +178,8 @@
 
     state.results.forEach((item) => {
       addCircleMarker(item.latitude, item.longitude, {
-        color: item.id === result.id ? '#f4b76b' : '#79d3ff',
-        fillColor: item.id === result.id ? '#f4b76b' : '#79d3ff',
+        color: item.id === result.id ? '#a8451f' : '#1d4a4a',
+        fillColor: item.id === result.id ? '#a8451f' : '#1d4a4a',
         fillOpacity: item.id === result.id ? 0.48 : 0.3,
         radius: item.id === result.id ? 10 : 7,
         popup: `<strong>${escapeHtml(item.name)}</strong><br>${escapeHtml(item.display || '')}<br><a href="${escapeHtml(item.osmUrl)}" target="_blank" rel="noopener">OpenStreetMap</a>`
@@ -352,8 +352,8 @@
         clearMarkers();
         state.results.forEach((result) => {
           addCircleMarker(result.latitude, result.longitude, {
-            color: '#79d3ff',
-            fillColor: '#79d3ff',
+            color: '#1d4a4a',
+            fillColor: '#1d4a4a',
             popup: `<strong>${escapeHtml(result.name)}</strong><br>${escapeHtml(result.details || result.display || '')}<br><a href="${escapeHtml(result.osmUrl)}" target="_blank" rel="noopener">OpenStreetMap</a>`
           });
         });
@@ -397,16 +397,16 @@
       clearMarkers();
 
       addCircleMarker(coordinates.latitude, coordinates.longitude, {
-        color: '#f4b76b',
-        fillColor: '#f4b76b',
+        color: '#a8451f',
+        fillColor: '#a8451f',
         radius: 10,
         popup: `<strong>Selected coordinates</strong><br>${coordinates.latitude.toFixed(6)}, ${coordinates.longitude.toFixed(6)}`
       });
 
       state.results.forEach((result) => {
         addCircleMarker(result.latitude, result.longitude, {
-          color: '#79d3ff',
-          fillColor: '#79d3ff',
+          color: '#1d4a4a',
+          fillColor: '#1d4a4a',
           popup: `<strong>${escapeHtml(result.name)}</strong><br>${escapeHtml(result.details || result.display || '')}<br><a href="${escapeHtml(result.osmUrl)}" target="_blank" rel="noopener">OpenStreetMap</a>`
         });
       });

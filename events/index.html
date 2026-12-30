@@ -4,33 +4,33 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Event Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" />
   <link rel="stylesheet" href="../assets/dashboard.css" />
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Remko H. Pape, home">
+      <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3C25 2 32 9 31 18S23 32 15 31 2 24 3 15 9 4 17 3Z"/><path d="M18 9c5 0 8 4 7 9s-5 8-10 7-7-5-6-9 4-7 9-7Z"/><path d="M18 15c2 0 3 2 2 4s-3 2-4 1-1-5 2-5Z"/></svg>
+      <span>Remko H. Pape</span>
+    </a>
+    <nav class="top-links" aria-label="Main">
+      <a href="../#about">About</a>
+      <a href="../#monitors">Monitors</a>
+      <a href="../#tools">Tools</a>
+      <a href="../news/">News</a>
+      <a href="../documents/">Documents</a>
+    </nav>
+  </header>
+  <img class="banner" src="../assets/images/hero-terrain.webp" alt="" />
+
   <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="../" aria-label="Dashboard Hub home">
-        <div class="logo"></div>
-        <div>
-          <strong>Dashboard Hub</strong>
-          <span>Event Explorer</span>
-        </div>
-      </a>
-
-      <nav class="page-actions">
-        <a class="chip-link" href="../earthquakes/">Earthquakes</a>
-        <a class="chip-link" href="../wildfires/">Wildfires</a>
-        <a class="chip-link" href="../news/">RSS</a>
-        <a class="chip-link" href="../documents/">Documents</a>
-      </nav>
-    </header>
-
     <main>
       <section class="hero">
-        <div class="hero-card panel">
-          <div class="eyebrow">Central event table</div>
-          <h1>Combine live hazard, alert, and reporting feeds in one filterable browser view.</h1>
-          <p style="margin-top:14px; max-width: 860px;">
+        <div class="hero-card">
+          <h1>Event explorer</h1>
+          <p>
             The explorer normalises source-specific records into one common event schema, keeps the source references attached, and shows which records are live, cached, manual, or external.
           </p>
 
@@ -53,16 +53,16 @@
         </aside>
       </section>
 
-      <section class="grid three-col" style="margin-bottom:16px;">
-        <article class="summary-card panel">
+      <section class="grid three-col" style="margin-bottom:48px;">
+        <article class="summary-card">
           <strong id="eventCount">0</strong>
           <span>available events</span>
         </article>
-        <article class="summary-card panel">
+        <article class="summary-card">
           <strong id="activeSourceCount">0</strong>
           <span>sources with live records</span>
         </article>
-        <article class="summary-card panel">
+        <article class="summary-card">
           <strong id="lastUpdateLabel">loading</strong>
           <span>last update</span>
         </article>
@@ -70,7 +70,7 @@
 
       <section class="two-col grid" id="explorer">
         <div>
-          <div class="filter-bar panel">
+          <div class="filter-bar">
             <div class="section-head">
               <div>
                 <h2>Filters</h2>
@@ -131,7 +131,7 @@
             </div>
           </div>
 
-          <section class="table-shell panel" style="margin-top:16px;" aria-label="Event table">
+          <section class="table-shell" style="margin-top:16px;" aria-label="Event table">
             <div class="section-head">
               <div>
                 <h2>Event table</h2>
@@ -173,7 +173,7 @@
           </section>
         </div>
 
-        <aside class="detail-card panel" id="detailPanel">
+        <aside class="detail-card" id="detailPanel">
           <div class="section-head">
             <div>
               <h2>Event detail</h2>
