@@ -4,1055 +4,310 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Hub</title>
+  <meta name="description" content="Remko H. Pape, environmental scientist and geoscientist. Live hazard monitors, documents, and research tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" />
   <style>
     :root {
-      --bg: #071019;
-      --panel: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.13);
-      --text: #f5f7fa;
-      --muted: #b9c4d0;
-      --shadow: rgba(0, 0, 0, 0.32);
-      --green: #34d399;
+      --paper: #ffffff;
+      --mist: #eff3f1;
+      --ink: #18272b;
+      --muted: #52646a;
+      --line: #d3dcd9;
+      --pine: #1d4a4a;
+      --ice: #cfe5e4;
+      --rust: #a8451f;
+      --gutter: clamp(20px, 5vw, 80px);
     }
-
     * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(125, 211, 252, 0.17), transparent 24%),
-        radial-gradient(circle at 85% 16%, rgba(139, 92, 246, 0.18), transparent 22%),
-        radial-gradient(circle at 78% 90%, rgba(52, 211, 153, 0.12), transparent 20%),
-        linear-gradient(180deg, #09111a 0%, #071019 100%);
-    }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
-      position: relative;
-      overflow-x: hidden;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 400 16px/1.6 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
     }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: linear-gradient(to bottom, black, transparent 88%);
-    }
-
-    .mountain-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .mountain-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(7, 16, 25, 0.18) 0%, rgba(7, 16, 25, 0.48) 56%, rgba(7, 16, 25, 0.9) 100%),
-        linear-gradient(120deg, rgba(8, 13, 20, 0.2) 0%, rgba(8, 13, 20, 0.58) 100%);
-    }
-
-    .mountain-bg__slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      transform: scale(1.05);
-      transform-origin: center;
-      animation: mountain-fade 18s infinite;
-      filter: saturate(1.05) contrast(1.05);
-    }
-
-    .mountain-bg__slide:nth-child(1) { animation-delay: 0s; }
-    .mountain-bg__slide:nth-child(2) { animation-delay: 6s; }
-    .mountain-bg__slide:nth-child(3) { animation-delay: 12s; }
-
-    @keyframes mountain-fade {
-      0% { opacity: 0; transform: scale(1.08); }
-      5% { opacity: 1; }
-      28% { opacity: 1; }
-      33% { opacity: 0; transform: scale(1.02); }
-      100% { opacity: 0; transform: scale(1.02); }
-    }
-
+    img { display: block; max-width: 100%; }
     a { color: inherit; }
-
-    .page {
-      width: min(1040px, calc(100vw - 24px));
-      margin: 0 auto;
-      padding: 18px 0 24px;
-      position: relative;
-      z-index: 2;
-    }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+    [hidden] { display: none !important; }
 
     .topbar {
-      position: relative;
-      z-index: 2000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(14px);
-    }
-
-    .brand {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      min-width: 0;
+      gap: 24px;
+      min-height: 64px;
+      padding: 0 var(--gutter);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
     }
+    .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .brand svg { width: 34px; height: 34px; color: var(--pine); }
+    .top-links { display: flex; gap: 4px; }
+    .top-links a { padding: 8px 12px; text-decoration: none; white-space: nowrap; font-size: 15px; }
+    .top-links a:hover { background: var(--ice); }
 
-    .logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background:
-        radial-gradient(circle at 32% 28%, #ffffff, transparent 12%),
-        linear-gradient(135deg, #38bdf8, #0f766e 55%, #f59e0b);
-      box-shadow: 0 10px 20px var(--shadow);
-      flex: none;
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-text span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 1px;
-    }
-
-    .topbar-actions {
-      position: relative;
-      z-index: 2001;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .top-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .chip-link {
-      text-decoration: none;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      appearance: none;
-      font: inherit;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .chip-link:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    .notification-wrap {
-      position: relative;
-      z-index: 1000;
-    }
-
-    .notification-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 1500;
-      background: transparent;
-    }
-
-    .notification-scrim[hidden] {
-      display: none;
-    }
-
-    .bell-button {
+    .bell-button, .chip-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 36px;
-      padding: 0 12px 0 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
       font: inherit;
-      font-size: 12px;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
       cursor: pointer;
     }
-
-    .bell-button:hover {
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    .bell-icon {
-      font-size: 15px;
-      line-height: 1;
-    }
-
-    .bell-count {
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      display: inline-grid;
-      place-items: center;
-      border-radius: 999px;
-      background: #fb7185;
-      color: white;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .bell-count[hidden] {
-      display: none;
-    }
-
+    .bell-button:hover, .chip-link:hover { border-color: var(--pine); background: var(--ice); }
+    .bell-count { min-width: 20px; padding: 0 6px; background: var(--rust); color: #fff; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+    .notification-scrim { position: fixed; inset: 0; z-index: 10; }
     .notif-popover {
-      position: fixed;
-      top: 72px;
-      right: 0;
-      width: min(380px, calc(100vw - 24px));
-      padding: 14px;
-      border-radius: 18px;
-      z-index: 1600;
-      border-color: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
+      position: absolute;
+      top: calc(100% + 8px);
+      right: var(--gutter);
+      width: min(380px, calc(100vw - 40px));
       max-height: calc(100vh - 90px);
       overflow: auto;
-      isolation: isolate;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+      padding: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(24, 39, 43, 0.2);
     }
+    .notif-header { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
+    .notif-header h2 { font-size: 18px; }
+    .notif-header p, .notif-subtitle { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .notif-item { position: relative; padding: 12px 40px 12px 0; border-top: 1px solid var(--line); }
+    .notif-link { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+    .notif-kind { color: var(--rust); font-size: 13px; }
+    .notif-title { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    a.notif-link:hover .notif-title { text-decoration: underline; }
+    .notif-dismiss { position: absolute; top: 10px; right: 0; width: 30px; height: 30px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+    .notif-dismiss:hover { background: var(--mist); color: var(--ink); }
 
-    main {
-      position: relative;
-      z-index: 1;
+    .hero { position: relative; }
+    .hero > img { width: 100%; height: min(72vh, 700px); min-height: 420px; object-fit: cover; }
+    .hero-card { position: absolute; left: var(--gutter); bottom: 0; width: min(600px, calc(100% - 2 * var(--gutter))); padding: 36px 40px 28px; background: var(--paper); }
+    h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; }
+    .hero-card p { margin-top: 14px; color: var(--muted); font-size: 18px; line-height: 1.5; }
+
+    .section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+    .section-head p { margin-top: 8px; color: var(--muted); max-width: 60ch; }
+
+    .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+    .about > img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; }
+    .about p { margin-top: 18px; max-width: 58ch; }
+    .facts { margin: 28px 0; }
+    .facts > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .facts dt { color: var(--muted); }
+
+    .monitors { background: var(--mist); }
+    .sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+    .sheet { display: block; text-decoration: none; }
+    .sheet img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 8px solid var(--paper); transition: border-color 160ms ease; }
+    .sheet:hover img { border-color: var(--pine); }
+    .sheet-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 19px; }
+    .sheet-title strong { font-weight: 600; }
+    .sheet-text { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .tag { color: var(--muted); font-size: 13px; }
+    .tag--live { color: var(--rust); font-weight: 600; }
+    .tag--live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+
+    .tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 6vw, 96px); }
+    .tool { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 20px; padding: 20px 12px; border-top: 1px solid var(--line); text-decoration: none; }
+    .tools li:last-child .tool { border-bottom: 1px solid var(--line); }
+    .tool:hover { background: var(--ice); }
+    .tool strong { font-size: 18px; font-weight: 600; line-height: 1.4; }
+    .tool span { color: var(--muted); }
+    .tool .arrow { color: var(--pine); }
+
+    .news { padding-top: 0; }
+    .news-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .news-preview-card { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 3px solid var(--pine); overflow-wrap: anywhere; }
+    .news-preview-card h3 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+    .news-preview-card p { color: var(--muted); font-size: 15px; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+    .news-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 13px; }
+    .news-preview-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 6px; font-size: 14px; }
+    .news-preview-actions .muted { margin-left: auto; color: var(--muted); }
+    .news-empty { grid-column: 1 / -1; padding: 20px; background: var(--mist); color: var(--muted); }
+
+    .closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--pine); color: #fff; }
+    .closing > img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; }
+    .closing > div { padding: clamp(40px, 6vw, 80px) var(--gutter); align-self: center; }
+    .closing p { margin: 14px 0 24px; color: #d8e8e6; max-width: 46ch; }
+    .closing nav { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 1000px) {
+      .topbar { flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }
+      .top-links { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; margin-left: -12px; }
+      .sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about, .tools, .news-preview-grid { grid-template-columns: minmax(0, 1fr); }
+      html { scroll-padding-top: 110px; }
     }
-
-    .notif-popover[hidden] {
-      display: none;
+    @media (max-width: 600px) {
+      .bell-label { display: none; }
+      .hero > img { height: 46vh; min-height: 280px; }
+      .hero-card { position: static; width: auto; padding: 28px var(--gutter) 0; }
+      .sheets { gap: 28px 14px; }
+      .sheet img { border-width: 4px; }
+      .sheet-title { flex-direction: column; align-items: flex-start; gap: 0; font-size: 17px; }
+      .tool { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+      .tool > span:not(.arrow) { grid-row: 2; }
+      .facts > div { grid-template-columns: 100px minmax(0, 1fr); }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .closing { grid-template-columns: minmax(0, 1fr); }
+      .closing > img { max-height: 220px; }
     }
-
-    .notif-backdrop {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      background: rgba(7, 16, 25, 0.9);
-      backdrop-filter: blur(30px) saturate(170%);
-      -webkit-backdrop-filter: blur(30px) saturate(170%);
-      z-index: 0;
-    }
-
-    .notif-popover > :not(.notif-backdrop) {
-      position: relative;
-      z-index: 1;
-    }
-
-    .notif-header {
-      display: flex;
-      align-items: start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .notif-header h2 {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    .notif-header p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .notif-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .notif-item {
-      position: relative;
-      display: block;
-      padding: 11px 42px 11px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.1);
-      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
-    }
-
-    .notif-item:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
-    }
-
-    .notif-item.muted {
-      opacity: 0.7;
-    }
-
-    .notif-link {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .notif-dismiss {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 26px;
-      height: 26px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      cursor: pointer;
-      line-height: 1;
-      padding: 0;
-    }
-
-    .notif-dismiss:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .notif-kind {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .notif-title {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .notif-subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .notif-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .panel {
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05));
-      box-shadow: 0 14px 32px var(--shadow);
-      backdrop-filter: blur(14px);
-      border-radius: 20px;
-    }
-
-    .hero-main {
-      padding: 20px 20px 18px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-main::after {
-      content: "";
-      position: absolute;
-      inset: auto -120px -120px auto;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(125, 211, 252, 0.22), transparent 68%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(125, 211, 252, 0.11);
-      border: 1px solid rgba(125, 211, 252, 0.18);
-      color: #c5e9fb;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    .pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.15);
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 620px;
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1;
-      letter-spacing: -1.4px;
-    }
-
-    .hero-main p {
-      margin: 10px 0 0;
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .summary-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .summary-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .side-stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .side-card {
-      padding: 16px;
-    }
-
-    .side-card h2 {
-      margin: 0 0 8px;
-      font-size: 15px;
-    }
-
-    .side-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: end;
-      margin: 14px 0 10px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 18px;
-      letter-spacing: -0.3px;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .tool-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 170px;
-      text-decoration: none;
-      border-radius: 18px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05));
-      box-shadow: 0 14px 32px var(--shadow);
-    }
-
-    .tool-card:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.07));
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .tool-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -42px -66px auto;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      opacity: 0.2;
-      background: var(--card-accent);
-      pointer-events: none;
-    }
-
-    .news-panel {
-      margin-top: 12px;
-      padding: 18px;
-    }
-
-    .news-panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .news-panel-header h2 {
-      margin: 0;
-      font-size: 18px;
-      letter-spacing: -0.3px;
-    }
-
-    .news-panel-header p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .news-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .news-preview-card {
-      display: grid;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      min-height: 150px;
-    }
-
-    .news-preview-card h3 {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.35;
-    }
-
-    .news-preview-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .news-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-
-    .news-meta span {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 0 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .news-preview-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .news-preview-actions a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      padding-bottom: 1px;
-    }
-
-    .news-preview-actions a:hover {
-      border-color: rgba(255, 255, 255, 0.36);
-    }
-
-    .news-empty {
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      color: var(--muted);
-      font-size: 13px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .tool-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      font-size: 18px;
-      flex: none;
-    }
-
-    .tool-card h3 {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    .tool-card p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      line-height: 1.45;
-      font-size: 13px;
-    }
-
-    .tool-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 14px;
-    }
-
-    .status {
-      font-size: 11px;
-      color: var(--muted);
-      padding: 5px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .arrow {
-      font-size: 16px;
-      color: var(--text);
-    }
-
-    .footer-note {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      opacity: 0.9;
-    }
-
-    @media (max-width: 860px) {
-      .hero,
-      .tools-grid,
-      .news-preview-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .page {
-        width: min(100vw - 16px, 1040px);
-        padding-top: 8px;
-      }
-
-      .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .topbar-actions {
-        justify-content: flex-start;
-      }
-
-      .top-links {
-        justify-content: flex-start;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .mountain-bg__slide {
-        animation: none;
-        opacity: 0;
-      }
-
-      .mountain-bg__slide:first-child {
-        opacity: 1;
-      }
+      html { scroll-behavior: auto; }
+      .sheet img { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="mountain-bg" aria-hidden="true">
-    <svg class="mountain-bg__slide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="skyOne" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#14253a" />
-          <stop offset="58%" stop-color="#2d5778" />
-          <stop offset="100%" stop-color="#9ec8e6" />
-        </linearGradient>
-        <linearGradient id="lakeOne" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8bc7dd" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#2a526b" stop-opacity="0.95" />
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#skyOne)" />
-      <circle cx="1190" cy="156" r="82" fill="#ffd688" opacity="0.9" />
-      <ellipse cx="1210" cy="174" rx="150" ry="28" fill="#ffd688" opacity="0.16" />
-      <path d="M0 572 L210 338 L348 458 L520 286 L735 530 L980 252 L1216 480 L1406 356 L1600 540 L1600 900 L0 900 Z" fill="#233d56" opacity="0.95" />
-      <path d="M0 648 L160 534 L318 620 L512 420 L686 540 L860 396 L1044 560 L1238 456 L1412 590 L1600 520 L1600 900 L0 900 Z" fill="#183042" opacity="0.95" />
-      <path d="M196 405 L348 458 L520 286 L620 398 L600 412 L524 336 L444 394 L366 384 L332 436 Z" fill="#ecf4ff" opacity="0.92" />
-      <path d="M860 396 L980 252 L1122 398 L1076 418 L1010 364 L962 374 L924 430 Z" fill="#f3f7fb" opacity="0.92" />
-      <path d="M1092 392 L1216 480 L1318 388 L1268 366 L1226 402 L1160 370 Z" fill="#edf3fb" opacity="0.92" />
-      <path d="M0 710 C184 686 312 682 460 694 C628 707 802 748 958 742 C1148 735 1288 695 1600 708 L1600 900 L0 900 Z" fill="url(#lakeOne)" opacity="0.85" />
-      <path d="M0 730 C166 712 308 708 458 722 C626 738 804 786 968 776 C1140 767 1310 722 1600 734 L1600 900 L0 900 Z" fill="#5aa0c4" opacity="0.16" />
-      <path d="M0 670 L1600 670 L1600 900 L0 900 Z" fill="#09121b" opacity="0.12" />
-    </svg>
-
-    <svg class="mountain-bg__slide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="skyTwo" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#07111d" />
-          <stop offset="55%" stop-color="#12243d" />
-          <stop offset="100%" stop-color="#35557d" />
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#skyTwo)" />
-      <circle cx="1276" cy="172" r="58" fill="#dce8ff" opacity="0.7" />
-      <g fill="#f2f7ff" opacity="0.8">
-        <circle cx="132" cy="118" r="2" />
-        <circle cx="244" cy="198" r="1.7" />
-        <circle cx="388" cy="102" r="2.2" />
-        <circle cx="528" cy="170" r="1.6" />
-        <circle cx="666" cy="92" r="1.9" />
-        <circle cx="782" cy="134" r="1.8" />
-        <circle cx="930" cy="80" r="2.1" />
-        <circle cx="1096" cy="140" r="1.6" />
-        <circle cx="1442" cy="112" r="2" />
-      </g>
-      <path d="M0 590 L168 454 L314 548 L494 352 L658 526 L842 324 L1024 510 L1202 376 L1388 554 L1600 440 L1600 900 L0 900 Z" fill="#1d3653" opacity="0.96" />
-      <path d="M0 652 L204 572 L356 636 L536 480 L720 604 L896 456 L1112 628 L1312 518 L1486 640 L1600 590 L1600 900 L0 900 Z" fill="#122437" opacity="0.98" />
-      <path d="M132 468 L314 548 L494 352 L566 444 L512 442 L470 388 L388 452 L330 426 L282 494 Z" fill="#d8e6fb" opacity="0.88" />
-      <path d="M658 526 L842 324 L944 474 L878 462 L832 408 L784 442 L742 504 Z" fill="#e4ecfa" opacity="0.86" />
-      <path d="M1024 510 L1202 376 L1296 472 L1228 468 L1186 420 L1136 450 L1094 516 Z" fill="#dce7f6" opacity="0.86" />
-      <path d="M0 730 C222 698 378 686 530 698 C718 713 918 766 1120 760 C1286 755 1420 724 1600 720 L1600 900 L0 900 Z" fill="#08111b" opacity="0.9" />
-      <path d="M0 756 C196 742 394 734 560 748 C760 764 946 806 1144 802 C1302 800 1454 780 1600 776 L1600 900 L0 900 Z" fill="#7f93ad" opacity="0.08" />
-    </svg>
-
-    <svg class="mountain-bg__slide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="skyThree" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#27150f" />
-          <stop offset="42%" stop-color="#704225" />
-          <stop offset="100%" stop-color="#f1c98e" />
-        </linearGradient>
-        <linearGradient id="glowThree" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffd89a" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#ff9e4a" stop-opacity="0.15" />
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#skyThree)" />
-      <circle cx="388" cy="178" r="96" fill="#ffe0a7" opacity="0.9" />
-      <ellipse cx="388" cy="194" rx="160" ry="36" fill="url(#glowThree)" opacity="0.45" />
-      <path d="M0 610 L190 474 L356 534 L548 336 L748 574 L930 388 L1120 510 L1314 420 L1600 612 L1600 900 L0 900 Z" fill="#6d4324" opacity="0.92" />
-      <path d="M0 682 L178 598 L382 682 L560 512 L758 636 L944 490 L1126 628 L1320 560 L1480 646 L1600 608 L1600 900 L0 900 Z" fill="#402617" opacity="0.98" />
-      <path d="M190 474 L356 534 L548 336 L642 468 L592 474 L548 404 L476 458 L422 452 L376 510 Z" fill="#f7f0e6" opacity="0.92" />
-      <path d="M748 574 L930 388 L1024 512 L972 522 L922 454 L866 508 L818 530 Z" fill="#f5ecdf" opacity="0.9" />
-      <path d="M1120 510 L1314 420 L1424 540 L1360 532 L1318 480 L1248 498 L1188 548 Z" fill="#f3e7d5" opacity="0.88" />
-      <path d="M0 740 C188 716 356 704 528 712 C718 720 908 770 1100 766 C1280 762 1446 736 1600 728 L1600 900 L0 900 Z" fill="#1b1010" opacity="0.82" />
-      <path d="M0 748 C202 736 396 732 582 742 C766 752 970 790 1180 784 C1366 778 1488 762 1600 756 L1600 900 L0 900 Z" fill="#f2d7aa" opacity="0.08" />
-    </svg>
-  </div>
-
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Dashboard Hub home">
-        <div class="logo"></div>
-        <div class="brand-text">
-          <strong>Dashboard Hub</strong>
-          <span>Compact links for Obsidian</span>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Remko H. Pape, home">
+      <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3C25 2 32 9 31 18S23 32 15 31 2 24 3 15 9 4 17 3Z"/><path d="M18 9c5 0 8 4 7 9s-5 8-10 7-7-5-6-9 4-7 9-7Z"/><path d="M18 15c2 0 3 2 2 4s-3 2-4 1-1-5 2-5Z"/></svg>
+      <span>Remko H. Pape</span>
+    </a>
+    <nav class="top-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#monitors">Monitors</a>
+      <a href="#tools">Tools</a>
+      <a href="#news">News</a>
+      <a href="./documents/">Documents</a>
+    </nav>
+    <button class="bell-button" id="notificationButton" type="button" aria-expanded="false" aria-controls="notificationPopover" aria-label="Updates">
+      <span aria-hidden="true">&#128276;</span>
+      <span class="bell-label">Updates</span>
+      <span class="bell-count" id="notificationCount" hidden>0</span>
+    </button>
+    <div class="notif-popover" id="notificationPopover" hidden>
+      <div class="notif-header">
+        <div>
+          <h2>Recent updates</h2>
+          <p>Earthquakes, wildfires, documents, and news from the past 72 hours.</p>
         </div>
-      </a>
-
-      <div class="topbar-actions">
-        <nav class="top-links">
-          <a class="chip-link" href="./documents/">Documents</a>
-          <a class="chip-link" href="./events/">Event Explorer</a>
-          <a class="chip-link" href="./earthquakes/">Earthquakes</a>
-          <a class="chip-link" href="./wildfires/">Wildfires</a>
-          <a class="chip-link" href="./osm-search/">OSM Search</a>
-          <a class="chip-link" href="./news/">RSS Notes</a>
-          <a class="chip-link" href="https://github.com/remkopape/dashboard-hub" target="_blank" rel="noopener">GitHub</a>
-
-          <div class="notification-wrap">
-          <button class="bell-button" id="notificationButton" type="button" aria-expanded="false" aria-controls="notificationPopover">
-            <span class="bell-icon">&#128276;</span>
-            <span>Notifications</span>
-            <span class="bell-count" id="notificationCount" hidden>0</span>
-          </button>
-
-          <div class="notif-popover panel" id="notificationPopover" hidden>
-            <div class="notif-backdrop" aria-hidden="true"></div>
-            <div class="notif-header">
-              <div>
-                <h2>Recent updates</h2>
-                <p>Earthquakes, documents, RSS items, and other recent updates.</p>
-              </div>
-              <button class="chip-link" id="clearNotificationsButton" type="button" style="padding:6px 9px;">Clear all</button>
-            </div>
-
-            <div class="notif-list" id="notificationList"></div>
-
-            <div class="notif-actions">
-                <a class="chip-link" href="./earthquakes/">Earthquakes</a>
-                <a class="chip-link" href="./wildfires/">Wildfires</a>
-                <a class="chip-link" href="./documents/">Documents</a>
-                <a class="chip-link" href="./news/">RSS Notes</a>
-              </div>
-            </div>
-          </div>
-        </nav>
+        <button class="chip-link" id="clearNotificationsButton" type="button">Restore dismissed</button>
       </div>
-    </header>
+      <div class="notif-list" id="notificationList"></div>
+    </div>
+  </header>
+  <div class="notification-scrim" id="notificationScrim" hidden></div>
 
-    <div class="notification-scrim" id="notificationScrim" hidden></div>
+  <main>
+    <section class="hero">
+      <!-- PHOTO SLOT 1: wide landscape -->
+      <img src="./assets/images/hero-terrain.webp" alt="Shaded relief of a mountain landscape with fjords" width="2200" height="1185" fetchpriority="high" />
+      <div class="hero-card">
+        <h1>Remko H. Pape</h1>
+        <p>Environmental scientist and geoscientist, working with mountains, climate, and natural hazards.</p>
+      </div>
+    </section>
 
-    <main>
-      <section class="hero">
-        <div class="panel hero-main">
-          <div class="eyebrow">
-            <span class="pulse"></span>
-            Global monitor command centre
-          </div>
+    <section class="section about" id="about">
+      <div>
+        <h2>About</h2>
+        <p>My background is in environmental science, followed by a master's in geoscience. This site brings together my documents, a set of live hazard monitors, and the tools I use to follow what is happening on the Earth's surface.</p>
+        <dl class="facts">
+          <div><dt>Master's</dt><dd>Geoscience</dd></div>
+          <div><dt>Bachelor's</dt><dd>Environmental science, Avans University</dd></div>
+          <div><dt>Report</dt><dd><a href="./documents/files/Graduation%20report%20Remko%20H.%20Pape%20Avans%20University,%20Complexity%20of%20Climate%20Models%20for%20Mountainous%20Regions.pdf">Complexity of Climate Models for Mountainous Regions</a> (PDF)</dd></div>
+        </dl>
+        <a class="chip-link" href="./documents/">CV and documents</a>
+      </div>
+      <!-- PHOTO SLOT 2: portrait or field photo, 6:5 -->
+      <img src="./assets/images/patterned-ground.webp" alt="Illustration of polygonal patterned ground seen from above" width="1200" height="1040" loading="lazy" />
+    </section>
 
-          <h1>One compact hub for live monitoring, documents, and source-linked notes.</h1>
-
-          <p>
-            This site keeps a few useful things in one place: a shareable document hub,
-            a live event explorer, direct hazard monitors, and a simple RSS-to-Obsidian clipping flow.
-          </p>
-
-          <div class="summary-tags">
-            <span class="summary-tag">Documents</span>
-            <span class="summary-tag">Event Explorer</span>
-            <span class="summary-tag">Live hazards</span>
-            <span class="summary-tag">RSS notes</span>
-          </div>
+    <section class="section monitors" id="monitors">
+      <div class="section-head">
+        <div>
+          <h2>Monitors</h2>
+          <p>Hazards and environmental change from public data sources. The map images are illustrations; open a monitor for the data.</p>
         </div>
+      </div>
+      <div class="sheets">
+          <a class="sheet" href="./earthquakes/">
+            <img src="./assets/images/earthquakes.webp" alt="" width="800" height="618" loading="lazy" />
+            <span class="sheet-title"><strong>Earthquakes</strong><span class="tag tag--live">Live</span></span>
+            <span class="sheet-text">Live USGS map with magnitude, alert level, and event details.</span>
+          </a>
+          <a class="sheet" href="./wildfires/">
+            <img src="./assets/images/wildfires.webp" alt="" width="800" height="618" loading="lazy" />
+            <span class="sheet-title"><strong>Wildfires</strong><span class="tag tag--live">Live</span></span>
+            <span class="sheet-text">Active wildfire events from NASA EONET, mapped by incident.</span>
+          </a>
+          <a class="sheet" href="./floods/">
+            <img src="./assets/images/floods.webp" alt="" width="800" height="618" loading="lazy" />
+            <span class="sheet-title"><strong>Flood &amp; storm</strong><span class="tag">Monitor</span></span>
+            <span class="sheet-text">Flood, storm, drought, and active weather alert sources.</span>
+          </a>
+          <a class="sheet" href="./volcanoes/">
+            <img src="./assets/images/volcanoes.webp" alt="" width="800" height="618" loading="lazy" />
+            <span class="sheet-title"><strong>Volcano &amp; landslide</strong><span class="tag">Monitor</span></span>
+            <span class="sheet-text">Geologic hazard sources, linked to the event explorer.</span>
+          </a>
+          <a class="sheet" href="./satellite/">
+            <img src="./assets/images/satellite.webp" alt="" width="800" height="618" loading="lazy" />
+            <span class="sheet-title"><strong>Satellite &amp; environment</strong><span class="tag">Monitor</span></span>
+            <span class="sheet-text">Earth observation and environmental data sources.</span>
+          </a>
+          <a class="sheet" href="./conflict/">
+            <img src="./assets/images/conflict.webp" alt="" width="800" height="618" loading="lazy" />
+            <span class="sheet-title"><strong>Conflict &amp; war</strong><span class="tag">Monitor</span></span>
+            <span class="sheet-text">Source-reported conflict signals, cautiously labelled and attributed.</span>
+          </a>
+      </div>
+    </section>
 
-        <div class="side-stack">
-          <aside class="panel side-card">
-            <h2>README</h2>
-            <p>
-              A compact hub for a shareable document page, live earthquake and wildfire maps,
-              a shared Event Explorer, and RSS-to-Obsidian notes that link articles back into the site.
-            </p>
-          </aside>
+    <section class="section tools" id="tools">
+      <h2>Tools and library</h2>
+      <ul>
+          <li><a class="tool" href="./events/"><strong>Event explorer</strong><span>One filterable table for earthquakes, weather alerts, conflict signals, and satellite records.</span><span class="arrow" aria-hidden="true">&#8594;</span></a></li>
+          <li><a class="tool" href="./osm-search/"><strong>OSM search</strong><span>Look up places and coordinates, and find nearby points of interest.</span><span class="arrow" aria-hidden="true">&#8594;</span></a></li>
+          <li><a class="tool" href="./news/"><strong>RSS notes</strong><span>Article notes from selected feeds, ready for Obsidian.</span><span class="arrow" aria-hidden="true">&#8594;</span></a></li>
+          <li><a class="tool" href="./documents/"><strong>Documents</strong><span>CV, certificates, and reports as PDFs.</span><span class="arrow" aria-hidden="true">&#8594;</span></a></li>
+      </ul>
+    </section>
 
-          <aside class="panel side-card">
-            <h2>About this page</h2>
-            <p>
-              This page was established by Remko H. Pape, with a background in
-              environmental science and an Avans bachelor. See the documents page
-              for the CV and supporting files.
-            </p>
-          </aside>
+    <section class="section news" id="news">
+      <div class="section-head">
+        <div>
+          <h2>Latest news</h2>
+          <p id="homeNewsStatus">Loading selected RSS items...</p>
         </div>
-      </section>
+        <a class="chip-link" href="./news/">Open full feed</a>
+      </div>
+      <div class="news-preview-grid" id="homeNewsList">
+        <div class="news-empty">Loading articles from the selected feeds.</div>
+      </div>
+    </section>
+  </main>
 
-      <section>
-        <div class="section-head">
-          <div>
-            <h2>Modules</h2>
-            <p>Small cards, less scrolling.</p>
-          </div>
-        </div>
-
-        <div class="tools-grid">
-          <a class="tool-card" href="./documents/" style="--card-accent: #8b5cf6;">
-            <div class="tool-icon">&#8682;</div>
-            <h3>Documents</h3>
-            <p>CVs, certificates, and other PDFs in one clean page.</p>
-            <div class="tool-footer">
-              <span class="status">Primary</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./events/" style="--card-accent: #38bdf8;">
-            <div class="tool-icon">&#128269;</div>
-            <h3>Event Explorer</h3>
-            <p>Unified table for earthquakes, weather alerts, conflict signals, and satellite records.</p>
-            <div class="tool-footer">
-              <span class="status">Core</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./earthquakes/" style="--card-accent: #f97316;">
-            <div class="tool-icon">&#9673;</div>
-            <h3>Earthquakes</h3>
-            <p>Live USGS map with magnitude, alert, and event details.</p>
-            <div class="tool-footer">
-              <span class="status">Live</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./wildfires/" style="--card-accent: #ef4444;">
-            <div class="tool-icon">&#128293;</div>
-            <h3>Wildfires</h3>
-            <p>Live NASA EONET wildfire events with lighter, faster incident-level mapping.</p>
-            <div class="tool-footer">
-              <span class="status">Live</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./floods/" style="--card-accent: #0ea5e9;">
-            <div class="tool-icon">&#127754;</div>
-            <h3>Flood & Storm</h3>
-            <p>Flood, storm, drought, and active weather alert sources with a shared explorer view.</p>
-            <div class="tool-footer">
-              <span class="status">Monitor</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./volcanoes/" style="--card-accent: #fb7185;">
-            <div class="tool-icon">&#9881;</div>
-            <h3>Volcano & Landslide</h3>
-            <p>Geologic hazard registry cards and links into the event explorer.</p>
-            <div class="tool-footer">
-              <span class="status">Monitor</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./conflict/" style="--card-accent: #c084fc;">
-            <div class="tool-icon">&#9875;</div>
-            <h3>Conflict & War</h3>
-            <p>Source-reported conflict signals with cautious labels and full attribution.</p>
-            <div class="tool-footer">
-              <span class="status">Monitor</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./satellite/" style="--card-accent: #22c55e;">
-            <div class="tool-icon">&#9728;</div>
-            <h3>Satellite & Environment</h3>
-            <p>Earth observation and environmental source links without storing heavy imagery locally.</p>
-            <div class="tool-footer">
-              <span class="status">Monitor</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./osm-search/" style="--card-accent: #14b8a6;">
-            <div class="tool-icon">&#128506;</div>
-            <h3>OSM Search</h3>
-            <p>Place lookup, coordinate search, and nearby POIs with respectful public-service usage.</p>
-            <div class="tool-footer">
-              <span class="status">Utility</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="./news/" style="--card-accent: #a78bfa;">
-            <div class="tool-icon">&#128240;</div>
-            <h3>RSS Notes</h3>
-            <p>Obsidian-ready article notes and source pages from your RSS feeds.</p>
-            <div class="tool-footer">
-              <span class="status">Clippings</span>
-              <span class="arrow">&#8594;</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="panel news-panel">
-          <div class="news-panel-header">
-            <div>
-              <h2>Latest news</h2>
-              <p id="homeNewsStatus">Loading selected RSS items...</p>
-            </div>
-            <a class="chip-link" href="./news/">Open full feed</a>
-          </div>
-          <div class="news-preview-grid" id="homeNewsList">
-            <div class="news-empty">This strip fills itself from your selected RSS feeds when the browser can reach them.</div>
-          </div>
-        </div>
-
-        <div class="footer-note">
-          Built for GitHub Pages and easy embedding in Obsidian.
-        </div>
-      </section>
-    </main>
-  </div>
+  <footer class="closing">
+    <!-- PHOTO SLOT 3: calm landscape or texture -->
+    <img src="./assets/images/contours.webp" alt="" width="1200" height="960" loading="lazy" />
+    <div>
+      <h2>Read more or see the code</h2>
+      <p>My CV and reports are on the documents page. The source for this site and its data registry is on GitHub.</p>
+      <nav aria-label="Footer">
+        <a class="chip-link" href="./documents/">Documents</a>
+        <a class="chip-link" href="https://github.com/remkopape/dashboard-hub" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="./news/feeds.js"></script>
   <script>
