@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-30T14:11:50.290150Z",
+  "generated_at": "2026-12-31T00:02:52.456715Z",
   "sources": [
     {
       "id": "usgs-earthquakes-significant",
       "status": "live",
-      "event_count": 10
+      "event_count": 9
     },
     {
       "id": "usgs-earthquakes-all-day",
